@@ -20,7 +20,7 @@ const toggle = useToggleFlag();
         <VCard color="secondary" class="fill-height"> ipsum </VCard>
       </template>
     </AppBoxFlip>
-    <AppBoxBase class="text-h6 !font-app-serif">
+    <AppBoxBase class="text-h6 !font-app-mono">
       <p>
         Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum, qui
         magni. Ratione!

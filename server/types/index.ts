@@ -1,1 +1,1 @@
-export type TOrNoValue<T = unknown> = T | undefined | null;
+export type { TOrNoValue, TNullish } from "#shared/types";
