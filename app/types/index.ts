@@ -1,4 +1,4 @@
-import type { Directive } from "vue";
+import type { Directive as TVueDirective } from "vue";
 import { z } from "zod";
 import type { Observable, Subject, Subscription } from "rxjs";
 import type { RequestExtendedOptions } from "graphql-request";
@@ -209,7 +209,7 @@ export interface IDeepMergeOptions<T = unknown> {
  * vue
  * ========================================================================== */
 
-export type TDirective<T = unknown> = Directive<TElement, T>;
+export type TDirective<T = unknown> = TVueDirective<TElement, T>;
 
 /* =============================================================================
  * FileStorage types
