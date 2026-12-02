@@ -5,23 +5,11 @@ const { $$ } = useNuxtApp();
 
 const theme = useTheme();
 
-const themeStored = useLocalStorage(useAppConfig().theme.THEME_ACTIVE, "");
-// @theme store
-watch(
-  () => theme.global.name.value,
-  (theme_) => {
-    themeStored.value = theme_;
-  },
-);
-
-const {
-  theme: { darkRootClass },
-} = useAppConfig();
 const themeIsDark = computed(() => theme.global.current.value.dark);
 
 useHead({
   htmlAttrs: {
-    class: { [darkRootClass]: themeIsDark },
+    class: { [`${$$.config("theme.darkRootClass")}`]: themeIsDark },
   },
 });
 

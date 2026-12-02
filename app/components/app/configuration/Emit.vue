@@ -2,28 +2,24 @@
 import type { IEventApp } from "~/types";
 import { TOKEN_appEmitter$ } from "~/keys";
 
-const { $$ } = useNuxtApp();
+const { events: e } = useAppConfig();
+const { locale } = useI18n();
+const preferredDark = usePreferredDark();
 
 const emitter$ = inject(TOKEN_appEmitter$);
 
-const { events: e } = useAppConfig();
-const { locale } = useI18n();
-const cmode = useColorMode();
-
 watchEffect(() => {
   emitter$?.next(<IEventApp<string>>{
-    type: <string>(<any>e).EVENT_LOCALE_CHANGE,
+    type: e.EVENT_LOCALE_CHANGE,
     payload: locale.value,
   });
 });
 
 watchEffect(() => {
-  emitter$?.next(<IEventApp<string>>{
-    type: <string>(<any>e).EVENT_COLOR_MODE,
-    payload: cmode.value,
+  emitter$?.next(<IEventApp<boolean>>{
+    type: e.EVENT_PREFERRED_DARK,
+    payload: preferredDark.value,
   });
-
-  $$.onDebug({ "@cm:change": cmode.value });
 });
 
 // @@eos
