@@ -14,7 +14,8 @@ docker run --rm \
   -v nuxt_node_modules_et3bhpu:/app/node_modules \
   -v nuxt_cache_et3bhpu:/root/.cache/nuxt \
   -v nuxt_npm_cache_et3bhpu:/root/.npm \
-  node:22-slim bash -c '
+  node:22-slim \
+  bash -c '
     if [ -f package-lock.json ]; then
       npm ci --no-audit --no-fund
     else
