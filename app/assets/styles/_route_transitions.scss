@@ -1,6 +1,6 @@
 .ROUTE_TRANSITION_BLUR-enter-active,
 .ROUTE_TRANSITION_BLUR-leave-active {
-  transition: all 0.24s ease-out;
+  transition: all var(--app-transition-duration, 0.24s) ease-out;
 }
 
 .ROUTE_TRANSITION_BLUR-enter-from,
