@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "build": "nuxt build",
+    "build:docker": "bash ./npm-run-build-docker.sh ",
+    "build:docker:log": "npm run build:docker > ./output-log.txt 2>&1 ",
     "dev": "nuxt dev",
     "start": "npm run dev ",
     "dev:clean": "rm -rf .nuxt .output node_modules/.vite && npm run dev",
