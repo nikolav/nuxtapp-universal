@@ -1,8 +1,7 @@
 # =============================================================================
-# Nuxt (Static / Prerendered) + SPA Fallback — hardened .htaccess
-# - Serves generated static files (.output/public → your web root)
-# - Uses prerendered HTML when it exists (/about -> /about/index.html or /about.html)
-# - Falls back to SPA routing (index.html) for unknown routes
+# Nuxt (SPA) — hardened .htaccess
+# - Serves generated static assets as-is
+# - Routes ALL other traffic through index.html (SPA fallback)
 # - Blocks common sensitive files/folders
 # =============================================================================
 
@@ -47,23 +46,8 @@ DirectoryIndex index.html
   RewriteRule ^ - [L]
 
   # ---------------------------------------------------------------------------
-  # 2) Clean URL → prerendered HTML resolution
+  # 2) SPA fallback — everything else → index.html
   # ---------------------------------------------------------------------------
-
-  # If request is like /about (no extension), and /about.html exists → serve it
-  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,6}$  [NC]
-  RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^(.+)$ $1.html [L]
-
-  # If request is like /about (no extension), and /about/index.html exists → serve it
-  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,6}$  [NC]
-  RewriteCond %{REQUEST_FILENAME}/index.html -f
-  RewriteRule ^(.+)$ $1/index.html [L]
-
-  # ---------------------------------------------------------------------------
-  # 3) SPA fallback (Nuxt client-side routing)
-  # ---------------------------------------------------------------------------
-  # If nothing matched (no file/dir, no prerendered html), send to index.html
   RewriteRule ^ index.html [L]
 </IfModule>
 
@@ -83,8 +67,6 @@ DirectoryIndex index.html
 # =============================================================================
 # Notes:
 # - Place this in web root (where index.html lives).
-# - For Nuxt SSG output, deploy `.output/public/*` to the web root.
-# - The prerender resolver supports BOTH:
-#     /route.html
-#     /route/index.html
+# - Deploy your Nuxt SPA build output to the web root.
+# - All non-file, non-directory requests fall back to index.html.
 # =============================================================================
