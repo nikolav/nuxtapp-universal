@@ -1,6 +1,6 @@
 import { createVuetify } from "vuetify";
 import { md2 } from "vuetify/blueprints";
-import { aliases, mdi } from "vuetify/iconsets/mdi-svg";
+import { aliases as iconAliases, mdi } from "vuetify/iconsets/mdi-svg";
 import { srLatn, en, srCyrl } from "vuetify/locale";
 import { filter, map } from "rxjs/operators";
 
@@ -10,7 +10,7 @@ import srDayjs from "dayjs/locale/sr";
 import srCyrlDayjs from "dayjs/locale/sr-cyrl";
 
 // use aliases
-import { VBtn } from "vuetify/components/VBtn";
+// import { VBtn } from "vuetify/components/VBtn";
 
 import { TOKEN_appEmitter$ } from "~/keys";
 import { light, dark } from "~/assets/themes";
@@ -62,7 +62,7 @@ export default defineNuxtPlugin({
       },
 
       aliases: {
-        AppVBtn: VBtn,
+        // AppVBtn: VBtn,
       },
 
       // component/alias props
@@ -73,10 +73,10 @@ export default defineNuxtPlugin({
         VBtn: {
           rounded: true,
         },
-        AppVBtn: {
-          color: "surface-light",
-          rounded: true,
-        },
+        // AppVBtn: {
+        //   color: "surface-light",
+        //   rounded: true,
+        // },
         // MyButton: {
         //   color: 'primary',
         //   variant: 'tonal',
@@ -108,7 +108,7 @@ export default defineNuxtPlugin({
       icons: {
         defaultSet: "mdi",
         aliases: {
-          ...aliases,
+          ...iconAliases,
           // # override
           // menu: IconMenu,
           // # add: <VIcon icon="$iconCustom">
@@ -157,42 +157,3 @@ declare module "vuetify" {
     interface Adapter extends DayJsAdapter {}
   }
 }
-
-// interface IconAliases {
-//   [name: string]: IconValue;
-//   calendar: IconValue;
-//   cancel: IconValue;
-//   checkboxIndeterminate: IconValue;
-//   checkboxOff: IconValue;
-//   checkboxOn: IconValue;
-//   clear: IconValue;
-//   close: IconValue;
-//   complete: IconValue;
-//   delete: IconValue;
-//   delimiter: IconValue;
-//   dropdown: IconValue;
-//   edit: IconValue;
-//   error: IconValue;
-//   expand: IconValue;
-//   file: IconValue;
-//   first: IconValue;
-//   info: IconValue;
-//   last: IconValue;
-//   loading: IconValue;
-//   menu: IconValue;
-//   minus: IconValue;
-//   next: IconValue;
-//   plus: IconValue;
-//   prev: IconValue;
-//   radioOff: IconValue;
-//   radioOn: IconValue;
-//   ratingEmpty: IconValue;
-//   ratingFull: IconValue;
-//   ratingHalf: IconValue;
-//   sortAsc: IconValue;
-//   sortDesc: IconValue;
-//   subgroup: IconValue;
-//   success: IconValue;
-//   unfold: IconValue;
-//   warning: IconValue;
-// }
