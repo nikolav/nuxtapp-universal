@@ -1,6 +1,7 @@
 {
   "clientBundle": [
     "local:logo-nikolav",
+    "local:hand-holds-wrench",
     "mdi:folder",
     "mdi:eye",
     "mdi:eye-off",

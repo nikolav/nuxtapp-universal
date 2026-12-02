@@ -40,6 +40,9 @@ import { parseShell } from "~/utils/parse-shell";
 import { configItem } from "~/utils/config-item";
 import { normalizedIndex } from "~/utils/normalized-index";
 //
+const fn = Function.prototype;
+const str = String.prototype;
+//
 export default defineNuxtPlugin({
   name: "utils",
   enforce: "pre",
@@ -88,6 +91,9 @@ export default defineNuxtPlugin({
           onDebug,
           hasOwn,
           // core, misc.
+          core: {
+            trim: fn.call.bind(str.trim),
+          },
           Math,
           copy: Object.assign.bind(Object),
           cloned: structuredClone.bind(null),
