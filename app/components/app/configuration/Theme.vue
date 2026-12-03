@@ -1,25 +1,26 @@
 <script setup lang="ts">
 import { useTheme } from "vuetify";
 
+const { $$ } = useNuxtApp();
+
 const theme = useTheme();
 
-const {
-  theme: { darkRootClass },
-} = useAppConfig();
+const themeIsDark = computed(() => theme.global.current.value.dark);
 
-const preferredDark = usePreferredDark();
-watchEffect(() => {
-  theme.change(preferredDark.value ? "dark" : "light");
+useHead({
+  htmlAttrs: {
+    class: { [`${$$.config("theme.darkRootClass")}`]: themeIsDark },
+  },
+});
+
+// @boot;
+onNuxtReady(() => {
+  $$.onDebug({ "@nuxt:ready": Date.now() });
 });
 
 // @@eos
 </script>
 
 <template>
-  <Html
-    :class="{
-      [`${darkRootClass}`]: preferredDark,
-    }"
-  />
   <slot />
 </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({
-  layout: "debug",
+  layout: "default",
   i18n: {
     paths: {
       sr: "/dobrodosli",
