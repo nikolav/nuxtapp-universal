@@ -1,1 +1,1 @@
-export type { TOrNoValue, TNullish } from "#shared/types";
+export type { TOrNoValue, TNullish, TJson } from "#shared/types";
