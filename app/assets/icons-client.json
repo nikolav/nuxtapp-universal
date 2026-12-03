@@ -2,6 +2,7 @@
   "clientBundle": [
     "local:logo-nikolav",
     "local:info-symbol",
+    "local:hand-holds-wrench",
     "mdi:home",
     "mdi:file-outline",
     "mdi:folder",

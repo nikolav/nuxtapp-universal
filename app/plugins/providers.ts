@@ -1,7 +1,7 @@
-import { BehaviorSubject } from "rxjs";
+import { Subject } from "rxjs";
 
-import type { TRecordJson } from "~/types";
-import { TOKEN_appState$, TOKEN_foo } from "~/keys";
+import type { IEventApp } from "~/types";
+import { TOKEN_appEmitter$, TOKEN_foo } from "~/keys";
 
 export default defineNuxtPlugin({
   name: "providers",
@@ -9,7 +9,7 @@ export default defineNuxtPlugin({
   setup: (nuxtapp) => {
     nuxtapp.vueApp.provide(TOKEN_foo, "foo");
 
-    const state$ = new BehaviorSubject<TRecordJson>({});
-    nuxtapp.vueApp.provide(TOKEN_appState$, state$);
+    const emitter$ = new Subject<IEventApp>();
+    nuxtapp.vueApp.provide(TOKEN_appEmitter$, emitter$);
   },
 });

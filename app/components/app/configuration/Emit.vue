@@ -2,14 +2,23 @@
 import type { IEventApp } from "~/types";
 import { TOKEN_appEmitter$ } from "~/keys";
 
-const { EVENT_LOCALE_CHANGE } = useAppConfig().events;
+const { events: e } = useAppConfig();
+const { locale } = useI18n();
+const preferredDark = usePreferredDark();
+
 const emitter$ = inject(TOKEN_appEmitter$);
 
-const { locale } = useI18n();
 watchEffect(() => {
   emitter$?.next(<IEventApp<string>>{
-    type: EVENT_LOCALE_CHANGE,
+    type: e.EVENT_LOCALE_CHANGE,
     payload: locale.value,
+  });
+});
+
+watchEffect(() => {
+  emitter$?.next(<IEventApp<boolean>>{
+    type: e.EVENT_PREFERRED_DARK,
+    payload: preferredDark.value,
   });
 });
 

@@ -7,8 +7,7 @@ definePageMeta({
 </script>
 
 <template>
-  <AppBoxBase class="page--demo">
-    <h1>page:demo</h1>
-    <AppDemo1 />
-  </AppBoxBase>
+  <AppBoxPageWrap class="page--demo">
+    <h2>page:demo</h2>
+  </AppBoxPageWrap>
 </template>

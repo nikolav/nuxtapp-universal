@@ -26,6 +26,7 @@ export const useKeyValue = <TValue = unknown>() => {
 
   return {
     current,
+    currentKey,
     keys,
     commit,
     use,

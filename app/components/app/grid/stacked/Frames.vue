@@ -10,10 +10,8 @@ const props = withDefaults(
   },
 );
 
-const _stack_ = computed(() => props.stack);
-
 provide("AppGridStackedFrames_context", <TAppGridStackedFramesContext>{
-  stack: _stack_,
+  stack: props.stack,
 });
 
 // @@eos

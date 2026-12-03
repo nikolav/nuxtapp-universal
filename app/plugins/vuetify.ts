@@ -1,6 +1,6 @@
 import { createVuetify } from "vuetify";
-import { md3 } from "vuetify/blueprints";
-import { aliases, mdi } from "vuetify/iconsets/mdi-svg";
+import { md2 } from "vuetify/blueprints";
+import { aliases as iconAliases, mdi } from "vuetify/iconsets/mdi-svg";
 import { srLatn, en, srCyrl } from "vuetify/locale";
 import { filter, map } from "rxjs/operators";
 
@@ -19,12 +19,12 @@ import { DatetimeService } from "~/services/datetime";
 
 export default defineNuxtPlugin({
   name: "vuetify",
-  dependsOn: ["emitters"],
+  dependsOn: ["providers"],
   setup: (nuxtApp) => {
     const { defaultLocale } = useRuntimeConfig().public;
     const vuetify = createVuetify({
       ssr: useRuntimeConfig().public.ssr,
-      blueprint: md3,
+      blueprint: md2,
 
       // @useDisplay composable configuration options
       // https://next.vuetifyjs.com/en/features/display-and-platform/#interface
@@ -65,7 +65,9 @@ export default defineNuxtPlugin({
         // stylesheetId: "122",
       },
 
-      aliases: {},
+      aliases: {
+        // AppVBtn: VBtn,
+      },
 
       // component/alias props
       defaults: {
@@ -75,6 +77,10 @@ export default defineNuxtPlugin({
         VBtn: {
           rounded: true,
         },
+        // AppVBtn: {
+        //   color: "surface-light",
+        //   rounded: true,
+        // },
         // MyButton: {
         //   color: 'primary',
         //   variant: 'tonal',
@@ -106,7 +112,7 @@ export default defineNuxtPlugin({
       icons: {
         defaultSet: "mdi",
         aliases: {
-          ...aliases,
+          ...iconAliases,
           // # override
           // menu: IconMenu,
           // # add: <VIcon icon="$iconCustom">

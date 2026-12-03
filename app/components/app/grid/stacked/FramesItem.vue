@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { TAppGridStackedFramesContext } from "~/types";
 
-const cx = inject<TAppGridStackedFramesContext>("AppGridStackedFrames_context");
-const _stack_ = computed(() => Boolean(toValue(cx?.stack)));
+const context = inject<TAppGridStackedFramesContext>(
+  "AppGridStackedFrames_context",
+);
 
 // @@eos
 </script>
@@ -10,7 +11,7 @@ const _stack_ = computed(() => Boolean(toValue(cx?.stack)));
 <template>
   <AppBoxBase
     class="component--AppGridStackedFramesItem"
-    :class="{ 'app-grid-stacked-frames-item': _stack_ }"
+    :class="{ 'app-grid-stacked-frames-item': context?.stack }"
   >
     <slot />
   </AppBoxBase>

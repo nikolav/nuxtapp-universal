@@ -1,0 +1,7 @@
+@use "sass:math";
+
+@mixin app-size-fluid($property, $min, $max, $min-vw: 320px, $max-vw: 1200px) {
+  $slope: math.div($max - $min, $max-vw - $min-vw);
+  $intercept: $min - $slope * $min-vw;
+  #{$property}: clamp(#{$min}, #{$intercept} + #{$slope * 100vw}, #{$max});
+}

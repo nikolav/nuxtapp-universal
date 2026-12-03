@@ -2,16 +2,63 @@
   &-enter-active,
   &-leave-active {
     transition:
-      transform 156ms ease-out,
-      opacity 156ms ease-out;
+      transform var(--app-transition-duration, 156ms) ease-out,
+      opacity var(--app-transition-duration, 156ms) ease-out;
   }
   &-leave-active {
-    transition-duration: 92ms;
+    transition-duration: calc(var(--app-transition-duration, 156ms) / 2);
   }
 
   &-enter-from,
   &-leave-to {
     opacity: 0;
     transform: translateY(0.22rem);
+  }
+}
+
+.app-transition-cross-scale {
+  &-enter-active,
+  &-leave-active {
+    transition: var(--app-transition-duration, 500ms)
+      cubic-bezier(0.25, 0.8, 0.5, 1);
+    transition-property: opacity, transform;
+  }
+
+  &-leave-from,
+  &-leave-to {
+    position: absolute !important;
+    top: 0;
+    width: 100%;
+  }
+
+  &-enter-from,
+  &-leave-to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &-enter-from,
+    &-leave-to {
+      transform: none;
+    }
+  }
+}
+
+.app-transition-slide-in-out-x-full {
+  &-enter-active,
+  &-leave-active {
+    transition:
+      transform var(--app-transition-duration, 156ms) ease-out,
+      opacity var(--app-transition-duration, 156ms) ease-out;
+  }
+  &-leave-active {
+    transition-duration: calc(var(--app-transition-duration, 156ms) / 2);
+  }
+
+  &-enter-from,
+  &-leave-to {
+    opacity: 0;
+    transform: translateX(-100%);
   }
 }

@@ -27,6 +27,7 @@ import { v4 as uuid } from "uuid";
 import { nanoid } from "nanoid";
 
 import { parseBoolean } from "#shared/utils/parse-boolean/parse-boolean";
+import { isNumeric } from "#shared/utils/is-numeric/is-numeric";
 
 import { onDebug } from "~/utils/on-debug";
 import { hasOwn } from "~/utils/core-has-own";
@@ -40,7 +41,9 @@ import { parseShell } from "~/utils/parse-shell";
 import { configItem } from "~/utils/config-item";
 import { normalizedIndex } from "~/utils/normalized-index";
 import { isPresent } from "~/utils/is-present";
-import { isNumeric } from "~/utils/is-numeric";
+//
+const fn = Function.prototype;
+const str = String.prototype;
 //
 export default defineNuxtPlugin({
   name: "utils",
@@ -79,6 +82,7 @@ export default defineNuxtPlugin({
           // local
           isNumeric,
           isPresent,
+          parseBoolean,
           normalizedIndex,
           config: configItem,
           parseShell,
@@ -91,13 +95,15 @@ export default defineNuxtPlugin({
           onDebug,
           hasOwn,
           // core, misc.
+          core: {
+            trim: fn.call.bind(str.trim),
+          },
           Math,
           copy: Object.assign.bind(Object),
           cloned: structuredClone.bind(null),
           // 3rd party
           nanoid,
           uuid,
-          parseBoolean,
         },
       },
     };

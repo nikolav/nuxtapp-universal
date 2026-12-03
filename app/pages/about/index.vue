@@ -17,11 +17,5 @@ definePageMeta({
 <template>
   <AppBoxBase class="page--about">
     <h2>about</h2>
-    <p>
-      Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed quas aperiam
-      praesentium quo molestias nisi porro sapiente reprehenderit unde expedita!
-      Iure natus excepturi officiis id ullam minima rerum nesciunt
-      reprehenderit.
-    </p>
   </AppBoxBase>
 </template>

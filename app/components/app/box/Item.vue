@@ -9,15 +9,15 @@ const props = defineProps<{
 </script>
 
 <template>
-  <AppBoxFlex>
-    <AppBoxBase v-if="$slots.prepend" v-bind="props.propsPrepend">
+  <AppBoxBase class="component--AppBoxItem grid grid-cols-[auto_1fr_auto]">
+    <AppBoxBase v-bind="props.propsPrepend">
       <slot name="prepend" />
     </AppBoxBase>
-    <AppBoxBase class="flex-1" v-bind="props.propsContent">
+    <AppBoxBase v-bind="props.propsContent">
       <slot />
     </AppBoxBase>
-    <AppBoxBase v-if="$slots.append" v-bind="props.propsAppend">
+    <AppBoxBase v-bind="props.propsAppend">
       <slot name="append" />
     </AppBoxBase>
-  </AppBoxFlex>
+  </AppBoxBase>
 </template>
