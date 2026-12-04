@@ -15,7 +15,11 @@ docker run --rm --init \
   node:22.23.5 \
   bash -c '
     set -euo pipefail
-    npm i --no-audit --no-fund
+    if [ -f package-lock.json ]; then
+      npm ci --no-audit --no-fund
+    else
+      npm i --no-audit --no-fund
+    fi
     npx nuxi prepare
     npm run build
   '

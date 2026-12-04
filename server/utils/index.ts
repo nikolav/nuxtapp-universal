@@ -1,5 +1,5 @@
-import get from "lodash/get.js";
-import isEmpty from "lodash/isEmpty.js";
+import get from "lodash/get";
+import isEmpty from "lodash/isEmpty";
 
 import type { TOrNoValue } from "#server/types";
 

@@ -75,7 +75,10 @@ export default defineNuxtConfig({
   $production: {
     sourcemap: { server: false, client: "hidden" },
     nitro: {
-      compressPublicAssets: true,
+      // compressPublicAssets: true,
+    },
+    build: {
+      transpile: ["lodash"],
     },
   },
   $development: {
@@ -336,7 +339,6 @@ export default defineNuxtConfig({
         headers: { "cache-control": "public, max-age=31536000, immutable" },
       },
       "/api/**": { cors: true, headers: { "Cache-Control": "no-cache" } },
-      "/graphql": { cors: true, headers: { "Cache-Control": "no-cache" } },
     },
 
     // Optional Nitro storage adapter (Redis)
