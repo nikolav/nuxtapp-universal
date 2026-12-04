@@ -16,6 +16,6 @@ definePageMeta({
 </script>
 <template>
   <AppBoxBase class="page--about">
-    <h2>about</h2>
+    <h2>page:about</h2>
   </AppBoxBase>
 </template>

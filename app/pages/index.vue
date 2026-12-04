@@ -18,7 +18,10 @@ definePageMeta({
 </script>
 
 <template>
-  <AppBoxBase class="page--index">
-    <h2>page:home</h2>
-  </AppBoxBase>
+  <AppBoxPageWrap class="page--index">
+    <h2 class="sr-only">page:home</h2>
+    <AppBoxFlex class="h-[122px] items-center justify-center text-h5">
+      <pre>🚧</pre>
+    </AppBoxFlex>
+  </AppBoxPageWrap>
 </template>
